@@ -23,7 +23,6 @@ theorem chance_cons (t : A → ℝ) (E : (Fin (d+1) → A) → Prop) :
   refine sum_congr rfl fun z _ => ?_
   simp only [wordWeight,Fin.consEquiv_apply,Fin.prod_univ_succ,Fin.cons_zero,Fin.cons_succ]
   simp only [mul_ite,mul_zero]
-  rfl
 
 def rowEvent (R : Finset (Fin q)) (N : Fin q → ℕ) (z : Fin d → Cell q) :=
   ∀ i ∈ R, 0 < N i ∨ ∃ k, (z k).1 = i

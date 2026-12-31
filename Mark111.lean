@@ -91,7 +91,6 @@ private theorem tagged_head111 (E : (Fin (d+1) → Cell q) → Prop)
   rw [mul_sum]
   refine sum_congr rfl fun z _ => ?_
   simp [Fin.consEquiv_apply,Fin.prod_univ_succ,wordWeight,mul_ite]
-  rfl
 
 theorem delete_exchangeable111 (E : (Fin (d+1) → Cell q) → Prop)
     (hE : ∀ z (σ : Equiv.Perm (Fin (d+1))), E (z ∘ σ) ↔ E z)
