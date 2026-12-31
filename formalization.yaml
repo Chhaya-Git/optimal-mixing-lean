@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "Optimal mixing and the connectivity threshold for random regular graph colourings"
+  description: >-
+    How many colours allow any two proper colourings of a uniform simple
+    labelled regular graph to be joined by changing one vertex at a time?
+    For a density-one set of sufficiently large fixed degrees, the first
+    connected palette is one larger than the last palette with an isolated
+    colouring, with probability tending to one. The proofs give a test for
+    this integer from the degree alone. In the remaining degrees they
+    leave two consecutive candidates. They give optimal-order mixing for
+    the single-site heat-bath chain above the upper threshold, with
+    log-Sobolev and entropy tensorisation estimates up to twice the degree.
+    For growing degrees with d^6 log d ≤ n the uniform mixing bound has
+    coefficient O(d^3 (log d)^11).
+  authors: ["Magnús M. Halldórsson", "Chhaya Trehan"]
+  responsible_maintainers: ["Magnús M. Halldórsson", "Chhaya Trehan"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.DS", "math.CO", "math.PR"]
+  msc2020: ["05C80", "05C15", "60J10"]
+sources:
+  - title: "Optimal mixing and the connectivity threshold for random regular graph colourings"
+    authors: ["Magnús M. Halldórsson", "Chhaya Trehan"]
+    type: paper
+    id: "https://github.com/magnusmhalldorsson/entropy-random-restrictions/blob/1bb5979112d4b7735aa8fca36071fa553251b6cf/optimal-mixing/Optimal-mixing.pdf"
+    location: "Introduction, Section II and Section 20.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+    note: "Hexagon submission 2612.13243. The linked version is the publicly archived paper."
+  - title: "Mixing beyond uniqueness and a phase transition for Glauber dynamics of colourings on random regular graphs"
+    type: paper
+    contributors:
+      - name: "M. Jenssen"
+        role: "Producer of LLM output"
+      - name: "L. Schiller"
+        role: "Producer of LLM output"
+    id: "https://hexagonmath.org/2612.10244v1"
+    location: "Theorem 1.1 and Lemma 24.1"
+    relationship: adapts
+    note: >-
+      The smaller-palette proof uses a frozen core and a separate estimate
+      on pairs of isolated colourings to derive the required component bound.
+related_formalizations:
+  - id: "https://github.com/magnusmhalldorsson/entropy-random-restrictions/tree/1bb5979112d4b7735aa8fca36071fa553251b6cf/optimal-mixing"
+    relationship: builds-on
+    note: "This project ports the authors’ Lean 4.34.1 release and isolates five statements for comparison."
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Astra"]
+      tool_setup: "AI assistance in developing the mathematical ideas and arguments."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI assistance with Lean, manuscript editing, source inventories,
+        preparation of the module-system port and statement comparisons.
+  notes: >-
+    The authors report substantial AI involvement in the proofs, drafting and
+    formalisation. The authors have checked and understood parts of the argument.
+review:
+  status: unchecked
+  notes: >-
+    The original Lean 4.34.1 project has clean kernel replay records.
+    The proposed 4.37.1 port awaits a full build and independent comparison.
+    This entry does not claim that the authors have reviewed the entire proof.
+fidelity:
+  divergences: >-
+    The comparison focuses on isolation counts, the connectivity threshold and
+    mixing. It does not compare the distributional limit, sampling algorithm
+    or operation count. At exceptional degrees the intermediate palette is unresolved.
