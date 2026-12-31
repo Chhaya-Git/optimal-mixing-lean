@@ -38,7 +38,7 @@ theorem return_pos116 (hq : 3 ≤ q) (ha : 0 < base116 q θ) (hb : 0 < base116 q
     rw [return116 _ h]
     exact pow_pos hb _
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases he : n = 2
     · rwa [he]
     by_cases hh : n = 3

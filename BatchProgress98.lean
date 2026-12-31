@@ -36,7 +36,7 @@ theorem batch_finish98 (G : Network V) (blank b : C) (A : V → Finset C)
     aux _ s Relation.ReflTransGen.refl rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro t ht he
     by_cases hn : (users S t b).Nonempty
     · obtain ⟨v,hv,hlt⟩ := step t ht hn
@@ -65,7 +65,7 @@ theorem batch_progress98 (G : Network V) (blank b : C) (A : V → Finset C)
     aux _ s Relation.ReflTransGen.refl (fun _ _ => rfl) rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro t ht ho he
     by_cases hn : (users S t b).Nonempty
     · obtain ⟨J,hj,hne,hc⟩ := batch_choose98 hn hk

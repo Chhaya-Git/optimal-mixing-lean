@@ -40,7 +40,7 @@ theorem drop_induction112 (ht : Law t) (hk : 1 ≤ K)
       A.card+B.card = n → Drop112 d t A B K from aux _ I J Subset.rfl Subset.rfl rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro A B ha hb hn U V hu hv
     have hu' := card_le_card hu
     have hv' := card_le_card hv

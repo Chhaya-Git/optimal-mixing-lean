@@ -35,7 +35,8 @@ lemma vanish (i j : I) (h : i ≠ j) (z : I → ℝ) :
     linarith
   refine Fintype.sum_equiv (flip i) g (fun σ => -g σ) ?_
   intro σ
-  cases hs : σ i <;> cases ht : σ j <;> simp [g, sgn, flip, h.symm, hs,ht]
+  have flip_apply (k : I) : flip i σ k = if k = i then !(σ k) else σ k := rfl
+  cases hs : σ i <;> cases ht : σ j <;> simp [g, sgn, flip_apply, h.symm, hs, ht]
 
 lemma signed_sq (z : I → ℝ) :
     (∑ σ, (∑ i, sgn σ i * z i)^2) =

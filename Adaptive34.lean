@@ -181,7 +181,7 @@ theorem fractional (e : Finset V → ℕ) (closed : Finset V → Prop)
     intro D hD
     obtain ⟨S,hs',hS⟩ := hnext j hj R hR D hD
     exact ⟨S,hs',ih S hS⟩
-  have final := (Nat.decreasingInduction' (P := P) step' (Nat.zero_le _) base)
+  have final := (Nat.decreasingInduction' (motive := P) step' (Nat.zero_le _) base)
     Finset.univ hstart f (fun _ hi => (hi trivial).elim)
   rw [hl,zero_mul,add_zero] at final
   exact final.trans (mul_le_mul hinit (drop_rates hp hr f)

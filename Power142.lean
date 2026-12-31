@@ -36,7 +36,7 @@ theorem heat_pos142 (f : G.State C → ℝ) :
 theorem power_pos142 (k : ℕ) (f : G.State C → ℝ) :
     0 ≤ pair G.uniform (G.heat^[k] f) f := by
   induction k using Nat.strong_induction_on generalizing f with
-  | h k ih =>
+  | ind k ih =>
     match k with
     | 0 =>
       rw [Function.iterate_zero_apply, pair_self]

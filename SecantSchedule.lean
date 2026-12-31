@@ -43,7 +43,7 @@ theorem backward (stage : ℕ → Finset V → Prop)
     intro x hx
     obtain ⟨S,hs,hS⟩ := hnext j hj R hR x hx
     exact ⟨S,hs,ih S hS⟩
-  exact (Nat.decreasingInduction' (P := P) step (Nat.zero_le _) base) U hstart
+  exact (Nat.decreasingInduction' (motive := P) step (Nat.zero_le _) base) U hstart
 
 #print axioms backward
 

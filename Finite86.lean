@@ -29,7 +29,7 @@ theorem finite_ratio {Q d j : ℕ} (hQ : 2 ≤ Q) (hd : Q ≤ d) (hj : j < Q)
     exact (pow_le_pow_of_le_one hx.le (by simp) (Nat.sub_le d 1)).trans
       (le_mul_of_one_le_right (by positivity) hd1)
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
   have hprev : j ≠ 0 → cover (1/((Q:ℝ)-1)) (d-1) (j-1) ≤ 2*cover (1/(Q:ℝ)) d j := by
     intro hj0
     obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj0

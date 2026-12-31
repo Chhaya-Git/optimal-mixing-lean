@@ -58,7 +58,7 @@ theorem maximal (ht : ∑ v, f v = Fintype.card V*d) : (slice f).card ≤ (regul
       (slice f).card ≤ (regular V d).card from this _ f rfl ht
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro f hn ht
     by_cases h : f = fun _ => d
     · rw [h]; exact le_rfl
