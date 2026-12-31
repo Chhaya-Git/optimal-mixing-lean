@@ -18,7 +18,8 @@ theorem sym_total133 (N : C → Finset C) (M : ℝ) (f : V → marked118 C d) (b
     sym133 N M f b =
       (∑ v, symmetricStep133 N M (f v) b) / Real.sqrt (Fintype.card V) := by
   have he : 2*((d:ℝ)/M * Fintype.card V) = (Fintype.card V:ℝ)*(2*(d:ℝ)/M) := by ring
-  rw [sym133,total_step133,div_div,he,Real.sqrt_mul (Nat.cast_nonneg _),
+  dsimp only [sym133]
+  rw [total_step133,div_div,he,Real.sqrt_mul (Nat.cast_nonneg _),
     mul_comm (Real.sqrt (Fintype.card V))]
 
 theorem sym_wave133 (N : C → Finset C) (M : ℝ) (f : V → marked118 C d)
