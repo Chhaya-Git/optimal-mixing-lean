@@ -45,7 +45,7 @@ theorem thin98_union (H : Data (Fintype.card V) d ℓ) (hc : 0 < c)
       rw [div_mul_eq_mul_div] at h'
       linarith only [h',show 0 ≤ ℓ*(X.card+(Y.card:ℝ)) by positivity]
     rw [exp_neg,show exp (3*ℓ) = (d:ℝ)^3 by
-      rw [← H.log]; simpa using exp_nat_mul ℓ 3]
+      rw [← H.log]; simpa using exp_natCast_mul 3 ℓ]
     field_simp
     linarith [H.hl]
   have hexp : exp (-(Fintype.card V*ℓ/(d:ℝ)^3)) ≤ (d:ℝ)^3/Fintype.card V := by

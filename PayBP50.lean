@@ -52,7 +52,7 @@ lemma support (hi : Fintype.card I ≤ 9*d) :
   have he : 1 ≤ (d:ℝ) := by linarith [H.data.hl,H.data.high]
   have hi' : (Fintype.card I:ℝ) ≤ 9*d := by exact_mod_cast hi
   have ht : exp (8*ℓ) = (d:ℝ)^8 := by
-    rw [← H.data.log]; simpa using exp_nat_mul ℓ 8
+    rw [← H.data.log]; simpa using exp_natCast_mul 8 ℓ
   rw [exp_neg,ht]
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hi' (by positivity)) hn.le).trans ?_
   unfold floor

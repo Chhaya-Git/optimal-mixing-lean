@@ -74,7 +74,14 @@ def compile_one(n):
         return checked
     except RuntimeError as e:
         print(f"::error file={n}.lean::{e}", flush=True)
-        print(out[:6000], flush=True)
+        # Warnings can fill the first pages before the first diagnostic.
+        errors = list(re.finditer(r"^.*?: error(?:\([^)]*\))?:", out, re.M))
+        if errors:
+            for i, error in enumerate(errors[:15]):
+                end = errors[i + 1].start() if i + 1 < len(errors) else len(out)
+                print(out[error.start():min(end, error.start() + 4000)], flush=True)
+        else:
+            print(out[-6000:], flush=True)
         raise
 
 

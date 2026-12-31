@@ -58,7 +58,7 @@ theorem restricted :
   have hd := H.hd
   have hn := H.hn
   rw [exp_neg,show exp (3*ℓ) = (d:ℝ)^3 by
-    rw [← H.log]; simpa using exp_nat_mul ℓ 3]
+    rw [← H.log]; simpa using exp_natCast_mul 3 ℓ]
   field_simp
   linarith [H.hl]
 

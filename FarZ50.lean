@@ -25,7 +25,7 @@ lemma exposure : ℓ^14/5 ≤ mean d k (ceiling k q ℓ (999/1000)) := by
     linarith [HitZ50.far H hk,H.log.2]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (exp_le_exp.mpr ht) (Nat.cast_nonneg k))
   rw [exp_add,exp_neg,H.data.log,show exp (15*log ℓ)=ℓ^15 by
-    simpa [exp_log hp] using exp_nat_mul (log ℓ) 15]
+    simpa [exp_log hp] using exp_natCast_mul 15 (log ℓ)]
   field_simp
   linarith only [H.order,mul_le_mul_of_nonneg_right hk hp.le]
 

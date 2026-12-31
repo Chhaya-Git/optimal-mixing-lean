@@ -29,7 +29,7 @@ lemma exponent (hj : 2*ℓ ≤ (j:ℝ)*log ℓ) :
   have hp := H.hℓ
   have he : 1/ℓ = exp (-log ℓ) := by rw [exp_neg,exp_log hp,one_div]
   rw [fraction,one_div,div_inv_eq_mul,he,← exp_nat_mul,← H.log,
-    show ℓ^13 = exp (13*log ℓ) by simpa [exp_log hp] using (exp_nat_mul (log ℓ) 13).symm]
+    show ℓ^13 = exp (13*log ℓ) by simpa [exp_log hp] using (exp_natCast_mul 13 (log ℓ)).symm]
   rw [← exp_add,← exp_add,← exp_add]
   have hu : exp (-1) ≤ 1/2 := by
     rw [exp_neg,← one_div]
