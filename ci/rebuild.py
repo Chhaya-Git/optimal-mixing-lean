@@ -85,6 +85,30 @@ def compile_one(n):
         raise
 
 
+def record_definitions():
+    """Keep both elaborations for diagnosing Comparator's first mismatched constant."""
+    commands = ["set_option pp.all true", "set_option pp.proofs true"]
+    namespaces = []
+    for line in sources["Challenge"].splitlines():
+        if line.startswith("namespace "):
+            namespaces.append(line.split()[1])
+        elif line.startswith("end ") and namespaces:
+            namespaces.pop()
+        elif line.startswith(("def ", "abbrev ", "lemma ", "structure ")):
+            commands.append("#print " + ".".join([*namespaces, line.split()[1]]))
+
+    # Import separately. Each environment must supply its own declarations.
+    env = os.environ.copy()
+    env["LEAN_PATH"] = os.pathsep.join([str(OUT), env["LEAN_PATH"]])
+    for name in ("Challenge", "Solution"):
+        with (LOG / f"{name}-definitions.txt").open("w") as output:
+            result = subprocess.run(["lean", "--stdin"], env=env, text=True,
+                                    input="\n".join([f"import {name}", *commands, ""]),
+                                    stdout=output, stderr=subprocess.STDOUT)
+        if result.returncode:
+            print(f"::warning::Incomplete diagnostic listing for {name}", flush=True)
+
+
 def compile_all(jobs):
     require(1 <= jobs <= 4, "Use one to four compiler processes")
     require(not OUT.exists(), "Run with a fresh .lake/paper-proof directory")
@@ -144,3 +168,4 @@ if __name__ == "__main__":
     check_sources()
     if "--check-sources" not in sys.argv:
         compile_all(int(os.environ.get("PAPER_JOBS", "3")))
+        record_definitions()
