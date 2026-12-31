@@ -102,7 +102,8 @@ def Q (d q : ℕ) : Prop :=
   let r := (d:ℝ)/q
   2 ≤ q ∧ q ≤ 2*d ∧ (r ≤ L-1/10 ∨ (|r-L| ≤ 1/10 ∧ Draw84.rate d q ≤ -1/(q:ℝ)))
 /-- The common constant for the two functional inequalities. -/
-def coefficient (d : ℕ) := 10^12*(d:ℝ)^3*(log d)^11
+def coefficient (d : ℕ) : ℝ :=
+  (10 : ℝ) ^ (12 : ℕ) * (d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ)
 /-- Log-Sobolev inequality when each vertex has update rate one. -/
 def LS (G : Network V) (d q : ℕ) : Prop :=
   ∀ f : G.State (Fin q) → ℝ, ent G.uniform (fun i => f i ^ 2) ≤
@@ -118,10 +119,12 @@ def accuracy (G : Network V) (q : ℕ) (η : ℝ) (t : ℕ) :=
     |G.heat^[t] (fun i => @ite ℝ (y = i) (Classical.propDecidable _) 1 0) x /
       G.uniform y - 1| ≤ η
 /-- Sufficient number of single-site updates at prescribed relative error. -/
-def time (d n : ℕ) (η : ℝ) :=
-  10^14*(n:ℝ)*((d:ℝ)^3*(log d)^11 * log n + log (1/η))
+def time (d n : ℕ) (η : ℝ) : ℝ :=
+  (10 : ℝ) ^ (14 : ℕ) * (n : ℝ) *
+    ((d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ) * Real.log (n : ℝ) + Real.log (1 / η))
 /-- The degree dependence in the coarser time bound. -/
-def timeCoefficient (d : ℕ) := 10^14*(d:ℝ)^3*(log d)^11
+def timeCoefficient (d : ℕ) : ℝ :=
+  (10 : ℝ) ^ (14 : ℕ) * (d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ)
 /-- The fraction of functions from d positions to q−1 colours that are surjective. -/
 def coverFraction (d q : ℕ) : ℝ :=
   (Fintype.card {f : Fin d → Fin (q-1) // Function.Surjective f} : ℝ) /

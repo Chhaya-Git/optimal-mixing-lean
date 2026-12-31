@@ -25,7 +25,8 @@ theorem test_iff : Q d q ↔ palette104 d q := by
   dsimp only
   tauto
 
-def coefficient (d : ℕ) := 10^12*(d:ℝ)^3*(log d)^11
+def coefficient (d : ℕ) : ℝ :=
+  (10 : ℝ) ^ (12 : ℕ) * (d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ)
 
 def LS (G : Network V) (d q : ℕ) : Prop :=
   ∀ f : G.State (Fin q) → ℝ, ent G.uniform (fun i => f i ^ 2) ≤

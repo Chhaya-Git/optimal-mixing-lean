@@ -17,10 +17,12 @@ def accuracy (G : Network V) (q : ℕ) (η : ℝ) (t : ℕ) :=
     |G.heat^[t] (fun i => @ite ℝ (y = i) (Classical.propDecidable _) 1 0) x /
       G.uniform y - 1| ≤ η
 
-def time (d n : ℕ) (η : ℝ) :=
-  10^14*(n:ℝ)*((d:ℝ)^3*(log d)^11 * log n + log (1/η))
+def time (d n : ℕ) (η : ℝ) : ℝ :=
+  (10 : ℝ) ^ (14 : ℕ) * (n : ℝ) *
+    ((d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ) * Real.log (n : ℝ) + Real.log (1 / η))
 
-def timeCoefficient (d : ℕ) := 10^14*(d:ℝ)^3*(log d)^11
+def timeCoefficient (d : ℕ) : ℝ :=
+  (10 : ℝ) ^ (14 : ℕ) * (d : ℝ) ^ (3 : ℕ) * (Real.log (d : ℝ)) ^ (11 : ℕ)
 
 theorem coarse_time {η : ℝ} (hd : 16 ≤ d) (hn : 0 < n) (he : 0 < η) (hu : η ≤ 1/2) :
     time d n η ≤ timeCoefficient d * n * log (n/η) := by
