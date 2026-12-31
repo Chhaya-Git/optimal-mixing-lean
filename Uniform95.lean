@@ -10,7 +10,7 @@ open Finset
 
 variable {V C : Type*} [Fintype V] [Fintype C] [DecidableEq C]
 
-private def listDraw (L : Finset C) (hL : L.Nonempty) : Coupon.Draw C where
+def listDraw (L : Finset C) (hL : L.Nonempty) : Coupon.Draw C where
   p i := if i ∈ L then 1/(L.card : ℝ) else 0
   pos i := by split <;> positivity
   total := by
