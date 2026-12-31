@@ -27,7 +27,7 @@ private theorem unpinned100 {v : V} (hv : v ∉ W.erase x) (a : C) :
   by_cases hy : v ∈ Y <;> simp [masks100,hv,hy]
 
 include hY in
-private theorem banned_iff100 (s : G.State C) :
+theorem banned_iff100 (s : G.State C) :
     s ∈ G.banned W x i Y ↔ ∀ y, some (s.val y) ∈ masks100 W x i.val Y y := by
   simp only [Network.banned,mem_filter,mem_univ,true_and]
   constructor
