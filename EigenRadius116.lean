@@ -34,7 +34,7 @@ theorem Scale.spectral_radius116 (H : Scale d q ℓ r) (hq : 2 ≤ q) :
       rw [le_sub_iff_add_le,le_div_iff₀ hd]
       linarith only [(H.spectrum116 hz).1]
     have ht : ‖z‖ ≤ √B := Real.le_sqrt (norm_nonneg z) hb |>.mpr hs
-    rw [←ENNReal.ofReal_coe_nnreal]
+    rw [← ofReal_norm z]
     exact ENNReal.ofReal_le_ofReal ht
   have hr' := ENNReal.toReal_mono ENNReal.ofReal_ne_top hr
   rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at hr'

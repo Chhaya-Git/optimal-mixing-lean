@@ -69,9 +69,8 @@ theorem compress_head116 (j i : Fin q) (v : Fin d) :
   refine sum_congr rfl fun z _ => ?_
   rw [sum_eq_single i]
   · by_cases hv : z v = i
-    · have hh : validOne114 j (Fin.consEquiv (n:=d) (fun _ => Fin q) (i,z)) ↔
-          validOne114 j z := cons_repeat116 j z v hv
-      simp only [Fin.consEquiv_apply,Fin.cons_zero,Fin.cons_succ,hh,hv,and_true]
+    · simp only [Fin.consEquiv_apply,Fin.cons_zero,Fin.cons_succ,
+        cons_repeat116 j z v hv,hv,and_true]
     simp [Fin.consEquiv_apply,hv]
   · intro a _ ha
     simp [Fin.consEquiv_apply,ha]
