@@ -16,6 +16,7 @@ variable {V : Type} [Fintype V] {G : Network V} {d n k q : ℕ} {η : ℝ}
 def tvTime139 (d n : ℕ) (η : ℝ) :=
   max (timeCoefficient d) ((d:ℝ)+1) * n * log ((n:ℝ)/η)
 
+open scoped PaperB.ComparedNumerals in
 def mixes139 (G : Network V) (d q : ℕ) : Prop :=
   Nonempty (G.State (Fin q)) ∧
   (∀ s t : G.State (Fin q), Relation.ReflTransGen (G.move univ) s t) ∧

@@ -33,6 +33,7 @@ theorem event_half153 {Ω : Type} [Fintype Ω] (f : Ω → ℝ)
 
 variable {V : Type} [Fintype V] {G : Network V} {q k : ℕ} {η : ℝ}
 
+open scoped PaperB.ComparedNumerals in
 def half153 (x : G.State (Fin q)) (k : ℕ) : ℝ :=
   (∑ y, |G.heat^[k] (atom139 y) x - G.uniform y|)/2
 

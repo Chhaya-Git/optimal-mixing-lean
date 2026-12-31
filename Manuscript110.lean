@@ -15,6 +15,7 @@ open Finset Real Flags Flags.Secant Redraw93
 set_option maxHeartbeats 2200000
 variable {V : Type*} [Fintype V] {G : Network V} {q d : ℕ}
 
+open scoped PaperB.ComparedNumerals in
 def Q (d q : ℕ) : Prop :=
   let ℓ := log (d:ℝ)
   let L := ℓ - 2*log ℓ + log 2

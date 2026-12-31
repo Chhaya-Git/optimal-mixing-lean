@@ -14,6 +14,7 @@ set_option maxHeartbeats 1900000
 open Filter Results110 EnsembleY50
 variable {d q m n a b : ℕ}
 
+open scoped PaperB.ComparedNumerals in
 def condition153 (d q : ℕ) : Prop :=
   let ℓ := log (d:ℝ)
   let L := ℓ - 2*log ℓ + log 2
@@ -23,6 +24,7 @@ def condition153 (d q : ℕ) : Prop :=
   2 ≤ q ∧ q ≤ 2*d ∧
     (r ≤ L-1/10 ∨ (|r-L| ≤ 1/10 ∧ 0 < p₀ ∧ s ≤ -1/(q:ℝ)))
 
+open scoped PaperB.ComparedNumerals in
 def rapid153 (d n : ℕ) (G : Network (Fin n)) : Prop :=
   ∀ q, condition153 d q →
     feasible140 G q ∧ linked140 G q ∧ LS G d q ∧ ET G d q ∧

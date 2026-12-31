@@ -13,6 +13,7 @@ open Real Finset Results110
 set_option maxHeartbeats 1700000
 variable {d a b q : ℕ}
 
+open scoped PaperB.ComparedNumerals in
 def band140 (d q : ℕ) : Prop :=
   2 ≤ q ∧ |(d:ℝ)/q - (log (d:ℝ) - 2*log (log (d:ℝ)) + log 2)| ≤ 1/10
 

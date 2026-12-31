@@ -28,6 +28,14 @@ def tot (p X : I → ℝ) := ∑ i, p i * X i
 def ent (p X : I → ℝ) := (∑ i, p i * plog (X i)) - plog (tot p X)
 end Flags
 
+/- Lean caches the auxiliary proofs for real numerals within one module.
+Give the repeated witnesses stable names on both sides of the comparison. -/
+namespace PaperB.ComparedNumerals
+scoped instance (priority := high) two : Nat.AtLeastTwo 2 := ⟨by decide⟩
+scoped instance (priority := high) four : Nat.AtLeastTwo 4 := ⟨by decide⟩
+scoped instance (priority := high) ten : Nat.AtLeastTwo 10 := ⟨by decide⟩
+end PaperB.ComparedNumerals
+
 namespace PaperB
 /-- A simple undirected graph with finite neighbourhoods, no loops and symmetric adjacency. -/
 structure Network (V : Type*) where
@@ -74,6 +82,7 @@ def move (U : Finset V) (s t : G.State C) : Prop :=
   ∃ x ∈ U, ∃ a ∈ G.legal x s, G.paint x s a = t
 end Network
 
+open scoped PaperB.ComparedNumerals
 namespace Draw84
 /-- Probability of seeing all m specified symbols in d independent draws with mass x per symbol. -/
 def cover (x : ℝ) : ℕ → ℕ → ℝ
@@ -133,7 +142,7 @@ end Results110
 
 namespace Overlap107
 open Results110
-variable {V C : Type} {q n : ℕ}
+variable {V C : Type} {n : ℕ}
 /-- At least one proper colouring exists. -/
 def feasible140 (G : Network V) (q : ℕ) : Prop := Nonempty (G.State (Fin q))
 /-- Finite paths of single-vertex updates join every pair of proper colourings. -/
@@ -144,7 +153,7 @@ def components140 [Fintype V] (G : Network V) (q : ℕ) : Prop :=
   ∃ S : Finset (G.State (Fin q)), S.card = q.factorial ∧
     ∀ s ∈ S, ∀ t ∈ S, Relation.ReflTransGen (G.move univ) s t → t = s
 /-- Each vertex sees every colour except its own in its neighbourhood. -/
-def frozen115 (G : Network V) (c : V → Fin q) :=
+def frozen115 {q : ℕ} (G : Network V) (c : V → Fin q) :=
   ∀ v, (∀ w ∈ G.nb v, c w ≠ c v) ∧ ∀ a ≠ c v, ∃ w ∈ G.nb v, c w = a
 variable [Fintype V] [Fintype C] {G : Network V}
 /-- Number of isolated proper q-colourings. -/
@@ -155,7 +164,7 @@ def flag139 (A : Finset (G.State C)) (t : G.State C) : ℝ := if t ∈ A then 1 
 /-- Indicator of a singleton colouring. -/
 def atom139 (s t : G.State C) := @ite ℝ (s = t) (Classical.propDecidable _) 1 0
 /-- Half the sum of absolute differences from the uniform mass after k updates. -/
-def half153 (x : G.State (Fin q)) (k : ℕ) : ℝ :=
+def half153 {q : ℕ} (x : G.State (Fin q)) (k : ℕ) : ℝ :=
   (∑ y, |G.heat^[k] (atom139 y) x - G.uniform y|)/2
 /-- A sufficient time for every palette at or above the rapid endpoint. -/
 def tvTime139 (d n : ℕ) (η : ℝ) :=

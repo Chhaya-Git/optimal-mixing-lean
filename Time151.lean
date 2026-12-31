@@ -18,9 +18,11 @@ def tv151 (G : Network V) (q : ℕ) (η : ℝ) (k : ℕ) : Prop :=
   ∀ (x : G.State (Fin q)) (A : Finset (G.State (Fin q))),
     |G.heat^[k] (flag139 A) x - ∑ t ∈ A, G.uniform t| ≤ η
 
+open scoped PaperB.ComparedNumerals in
 def cost151 (n d : ℕ) : ℝ :=
   (n:ℝ) * (log n + log ((d:ℝ)-1) - log 32 - 1/16)/(2*(d:ℝ))
 
+open scoped PaperB.ComparedNumerals in
 def optimum151 (G : Network V) (d q : ℕ) : Prop :=
   ∀ η : ℝ, 0 < η → η ≤ 1/4 → ∃ k : ℕ,
     IsLeast {j | tv151 G q η j} k ∧

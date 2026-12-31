@@ -13,6 +13,7 @@ set_option maxHeartbeats 1900000
 open Filter Results110 EnsembleY50
 variable {d q m n a b : ℕ}
 
+open scoped PaperB.ComparedNumerals in
 def isolation153 (d n : ℕ) (G : Network (Fin n)) : Prop :=
   ∀ q : ℕ, 2 ≤ q →
     |(d:ℝ)/q - (log d - 2*log (log d) + log 2)| ≤ 1/10 →
@@ -43,6 +44,7 @@ theorem isolated153 (hd : 0 < d) (hl : 10^36 ≤ log (d:ℝ)) :
     abs_div,abs_of_pos hp]
   exact div_lt_div_of_pos_right hw hp
 
+open scoped PaperB.ComparedNumerals in
 def preciseTime153 (d n : ℕ) (G : Network (Fin n)) : Prop :=
   ∀ q, condition153 d q ∨ 2*d < q → ∀ η : ℝ, 0 < η → η ≤ 1/4 →
     ∃ k : ℕ, IsLeast {j | ∀ x : G.State (Fin q), half153 x j ≤ η} k ∧

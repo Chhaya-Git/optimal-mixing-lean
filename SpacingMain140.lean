@@ -11,6 +11,7 @@ noncomputable section
 namespace PaperB.Draw84
 open Real
 
+open scoped PaperB.ComparedNumerals in
 /-- Positions in the band lying strictly between the two rate tests.
 These are potential exceptions, irrespective of graph behaviour. -/
 def BetweenTests (d q : ℕ) : Prop :=

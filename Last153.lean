@@ -17,6 +17,7 @@ open Filter Results110 EnsembleY50
 variable {d q m n a b : ℕ}
 variable {A δ γ : ℝ}
 
+open scoped PaperB.ComparedNumerals in
 def wins153 (d q : ℕ) : Prop :=
   2 ≤ q ∧ (q:ℝ) ≤ d/(log d - 2*log (log d) + log 2) ∧ 1 < factor153 d q
 

@@ -9,6 +9,7 @@ noncomputable section
 namespace PaperB.Overlap107
 open Real
 
+open scoped PaperB.ComparedNumerals in
 def factor153 (d q : ℕ) : ℝ :=
   (q:ℝ) * (1-1/(q:ℝ)) ^ ((d:ℝ)/2) * Results110.coverFraction d q
 

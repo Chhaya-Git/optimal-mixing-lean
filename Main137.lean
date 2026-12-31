@@ -13,6 +13,7 @@ set_option maxHeartbeats 1900000
 
 open Filter Results110
 
+open scoped PaperB.ComparedNumerals in
 def positive137 (d q : ℕ) : Prop :=
   2 ≤ q ∧ |(d:ℝ)/q - (log (d:ℝ) - 2*log (log (d:ℝ)) + log 2)| ≤ 1/10 ∧
     exp (-(log (d:ℝ))^2/10) ≤ Draw84.rate d q
