@@ -35,8 +35,8 @@ variable {B : Type} [Fintype B] [DecidableEq B]
 theorem substitute134 (L : Matrix B B ℝ) (hn : L.det ≠ 0) (f : (B → ℝ) → ℝ)
     (hf : Continuous f) :
     (∫ x : B → ℝ, f (L *ᵥ x)) = (∫ y : B → ℝ, f y) / |L.det| := by
-  have hc : Continuous (Matrix.toLin' L) := LinearMap.continuous_on_pi _
-  change (∫ x : B → ℝ, f (Matrix.toLin' L x)) = _
+  have hc : Continuous L.mulVecLin := LinearMap.continuous_on_pi _
+  change (∫ x : B → ℝ, f (L.mulVecLin x)) = _
   rw [←integral_map hc.aemeasurable hf.aestronglyMeasurable,
     Real.map_matrix_volume_pi_eq_smul_volume_pi hn,integral_smul_measure,
     ENNReal.toReal_ofReal (abs_nonneg _),smul_eq_mul,abs_inv,div_eq_mul_inv,mul_comm]
